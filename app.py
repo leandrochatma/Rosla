@@ -25,7 +25,7 @@ def login_required(f):
         return f(*args,**kwargs)
     return decorated_function
 
-
+#this is secret message you goy, if you see this you're a tard
 def role_required(required_role):
     def decorator(f):
         @wraps(f)
