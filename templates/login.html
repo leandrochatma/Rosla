@@ -1,0 +1,37 @@
+{% extends 'base.html'%}
+{% block content %}
+
+
+<main>
+    <div class = "login-container">
+    <h2>Login Page</h2>
+    <form method = "post">
+        <input type = "text" name = "username" placeholder = "username" required><br>
+        <input type = "password" name = "password" placeholder="password" required><br>
+        <button type = "submit">Log in</button>
+    </form>
+    <p>
+        Don't have registered account? sign up here <a href= "{{url_for('register')}}">Register Here</a>
+    </p>
+    {% with messages = get_flashed_messages() %}
+    {% if messages %}
+    <ul class = "flash">
+        {% for message in messages %}
+        <li>
+            {{message}}
+            
+        </li>
+
+    </ul>
+    {% endfor %}
+    {% endif %}
+    {% endwith %}
+</div>
+    
+</main>
+
+
+
+
+
+ {% endblock %}
