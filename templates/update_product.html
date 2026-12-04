@@ -1,0 +1,66 @@
+{% extends 'base.html'%}
+ 
+{%block content%}
+ 
+<link rel="stylesheet" href="{{ url_for('static', filename='css/prostyle.css') }}">
+ 
+<main>
+<div class="login-container">
+    <h2>Update Product</h2>
+ 
+    <!-- Display flash messages -->
+    {% with messages = get_flashed_messages() %}
+    {% if messages %}
+    {% for message in messages %}
+    <p>{{ message }}</p>
+    {% endfor %}
+    {% endif %}
+    {% endwith %}
+
+    <form method="POST" action="{{ url_for('update_product', id=product['id']) }}" enctype="multipart/form-data">
+ 
+        <label>Product ID:</label>
+        <input type="text" name="product_id" value="{{ product['product_id'] }}" >
+ 
+        <br><br>
+ 
+        <label>Product Name:</label>
+        <input type="text" name="product_name" value="{{ product['product_name'] }}" >
+ 
+        <br><br>
+ 
+        <label>Product Price:</label>
+        <input type="number" name="product_price" step="0.01" min="0" value="{{ product['product_price'] }}" >
+ 
+        <br><br>
+ 
+        <label>Product Quantity:</label>
+        <input type="number" name="product_quantity" min="1" value="{{ product['product_quantity'] }}" >
+ 
+        <br><br>
+ 
+        <label>Current Product Image:</label>
+        <input type="file" name="product_image" accept="image/*" >   <!-- missing -->
+        <br><br>
+ 
+        {% if product['product_image'] %}
+        <img src="{{ url_for('static', filename='uploads/' + product['product_image']) }}" width="120"
+            alt="Current product image">
+        {% else %}
+        <p>No image uploaded</p>
+        {% endif %}
+ 
+        <br>
+ 
+        <label>Upload New Product Image:</label>
+ 
+        <input type="file" name="product_image" accept="image/png,image/jpeg,image/gif,image/webp">
+ 
+        <button type="submit">Update Product</button>
+ 
+        <a href="{{ url_for('products') }}">Cancel</a>
+ 
+    </form>
+        </div>
+    </main>
+ {%endblock%}
